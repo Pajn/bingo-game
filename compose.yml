@@ -1,0 +1,21 @@
+services:
+  spacetimedb:
+    image: clockworklabs/spacetime:latest
+    command: start --listen-addr 0.0.0.0:3000
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    image: oven/bun:1
+    working_dir: /workspace/frontend
+    command: sh -lc "bun install && bun run dev --host 0.0.0.0 --port 5173"
+    environment:
+      VITE_SPACETIME_URI: ws://localhost:3000
+      VITE_SPACETIME_MODULE: bingo_module
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/workspace
+    depends_on:
+      - spacetimedb

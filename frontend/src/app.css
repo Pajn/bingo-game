@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #fdf8ff;
+  --color-bg-gradient: radial-gradient(circle at 10% 20%, #ffd9f2 0%, #dff8ff 35%, #fff7dd 100%);
+  --color-panel: #ffffffcc;
+  --color-panel-alt: #fff8ff;
+  --color-text: #2f2340;
+  --color-sugar: #ff8fc7;
+  --color-mint: #7ce7cf;
+  --color-peach: #ffcba1;
+  --color-checked-bg: #b8f2e2;
+  --ring: #ff8fc7aa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1d1730;
+    --color-bg-gradient: radial-gradient(circle at 15% 10%, #432149 0%, #1d1730 45%, #13303f 100%);
+    --color-panel: #2b2340cc;
+    --color-panel-alt: #30294a;
+    --color-text: #f6ecff;
+    --color-sugar: #ff99cf;
+    --color-mint: #7af5de;
+    --color-peach: #ffcc99;
+    --color-checked-bg: #2f6b61;
+    --ring: #ff99cf88;
+  }
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: var(--color-bg-gradient);
+  font-family: "Nunito", "Avenir Next", "Trebuchet MS", sans-serif;
+}
+
+.panel {
+  border-radius: 1.25rem;
+  background: var(--color-panel);
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(4px);
+}
+
+.soft-button {
+  border-radius: 1.25rem;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  transition: all 200ms cubic-bezier(0.2, 0.8, 0.2, 1.25);
+  background: linear-gradient(135deg, var(--color-sugar), var(--color-peach));
+  color: #2a1933;
+}
+
+.soft-button:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.soft-button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.rounded-soft {
+  border-radius: 1.25rem;
+}
+
+.bg-panel {
+  background: var(--color-panel);
+}
+
+.bg-panelAlt {
+  background: var(--color-panel-alt);
+}
+
+.bg-mint {
+  background: var(--color-mint);
+}
+
+.cell-checked {
+  background: var(--color-checked-bg);
+  color: var(--color-text);
+}
+
+.soft-accent {
+  background: var(--color-checked-bg);
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: 1.5rem;
+  }
+}

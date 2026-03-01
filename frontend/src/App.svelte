@@ -1,0 +1,21 @@
+<script lang="ts">
+  import Router from "svelte-spa-router";
+  import HomePage from "./routes/HomePage.svelte";
+  import GamePage from "./routes/GamePage.svelte";
+  import AdminPage from "./routes/AdminPage.svelte";
+  import NotFoundPage from "./routes/NotFoundPage.svelte";
+  import { consumeTransferSecret } from "./lib/session";
+
+  consumeTransferSecret();
+
+  const routes = {
+    "/": HomePage,
+    "/game/:id": GamePage,
+    "/admin/:id": AdminPage,
+    "*": NotFoundPage,
+  };
+</script>
+
+<main class="mx-auto min-h-screen max-w-6xl p-4 md:p-8">
+  <Router {routes} />
+</main>
