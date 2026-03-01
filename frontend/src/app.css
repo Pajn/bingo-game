@@ -99,3 +99,49 @@ body {
     padding: 1.5rem;
   }
 }
+
+@media (max-width: 768px) {
+  .panel {
+    padding: 0.9rem;
+  }
+
+  .mobile-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .mobile-actions .soft-button,
+  .mobile-actions a.soft-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .session-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .session-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .game-grid {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .session-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .game-cell {
+    min-height: 5.5rem;
+    padding: 0.65rem;
+  }
+}

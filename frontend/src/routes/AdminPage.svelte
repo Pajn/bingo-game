@@ -99,7 +99,7 @@
   {:else}
     <div class="mb-4 rounded-soft bg-panelAlt p-3">
       <label class="mb-2 block text-sm font-bold" for="game-name-admin">Game Name</label>
-      <div class="flex gap-2">
+      <div class="mobile-actions flex gap-2">
         <input
           id="game-name-admin"
           class="w-full rounded-soft border-0 bg-panel p-3"
@@ -151,7 +151,7 @@
             bind:value={draftByCell[cell.cell_id]}
             placeholder={cell.content}
           />
-          <div class="flex gap-2">
+          <div class="mobile-actions flex gap-2">
             <button class="soft-button" on:click={() => saveCell(cell)}>Save</button>
             <button class="soft-button" on:click={() => removeCell(cell)}>Delete</button>
           </div>

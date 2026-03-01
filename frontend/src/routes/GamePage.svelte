@@ -106,7 +106,7 @@
         <h1 class="text-2xl font-black">{game?.name ?? `Game #${gameId}`}</h1>
         <p class="opacity-70">Viewing: {selectedPlayer?.name ?? "Unknown"}</p>
       </div>
-      <div class="flex gap-2">
+      <div class="mobile-actions flex gap-2">
         <button class="soft-button" on:click={transferSession}>{copied ? "Copied!" : "Transfer Session"}</button>
         <button class="soft-button" on:click={leave}>Leave</button>
       </div>
@@ -133,10 +133,10 @@
         </button>
       </div>
     {:else}
-      <div class="grid gap-3" style={`grid-template-columns: repeat(${boardSize || 1}, minmax(0, 1fr));`}>
+      <div class="game-grid grid gap-3" style={`grid-template-columns: repeat(${boardSize || 1}, minmax(0, 1fr));`}>
         {#each resolvedBoard as tile (tile.slot_index)}
           <button
-            class="min-h-28 rounded-soft border-0 bg-panelAlt p-3 text-left transition-all duration-200 ease-bouncey"
+            class="game-cell min-h-28 rounded-soft border-0 bg-panelAlt p-3 text-left transition-all duration-200 ease-bouncey"
             class:cell-checked={tile.is_checked}
             on:click={() => canToggle && toggle(tile.cell_id)}
             disabled={!canToggle}

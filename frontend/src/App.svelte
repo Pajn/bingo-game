@@ -16,6 +16,6 @@
   };
 </script>
 
-<main class="mx-auto min-h-screen max-w-6xl p-4 md:p-8">
+<main class="mx-auto min-h-screen max-w-[1500px] p-3 sm:p-4 md:p-8">
   <Router {routes} />
 </main>

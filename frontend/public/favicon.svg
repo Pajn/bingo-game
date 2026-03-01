@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd7ef"/>
+      <stop offset="1" stop-color="#dff8ff"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="32" y1="19" x2="32" y2="49" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff8fc7"/>
+      <stop offset="1" stop-color="#ffcba1"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#bg)"/>
+  <rect x="13" y="13" width="38" height="38" rx="12" fill="#fff8ff" stroke="#f8cce6" stroke-width="2"/>
+
+  <circle cx="32" cy="26" r="6" fill="url(#petal)"/>
+  <circle cx="24" cy="34" r="6" fill="url(#petal)"/>
+  <circle cx="40" cy="34" r="6" fill="url(#petal)"/>
+  <circle cx="32" cy="42" r="6" fill="url(#petal)"/>
+  <circle cx="32" cy="34" r="5" fill="#7ce7cf"/>
+
+  <rect x="19" y="19" width="4" height="4" rx="2" fill="#ffd7ef"/>
+  <rect x="41" y="19" width="4" height="4" rx="2" fill="#ffd7ef"/>
+  <rect x="19" y="41" width="4" height="4" rx="2" fill="#ffd7ef"/>
+  <rect x="41" y="41" width="4" height="4" rx="2" fill="#ffd7ef"/>
+</svg>

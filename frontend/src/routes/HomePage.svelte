@@ -163,12 +163,12 @@
       <ul class="space-y-2">
         {#each sessions as s (s.player_id)}
           <li class="rounded-soft bg-panelAlt p-3" in:scale={{ duration: 120 }}>
-            <div class="flex items-center justify-between gap-2">
+            <div class="session-row flex items-center justify-between gap-2">
               <div>
                 <p class="font-bold">{s.gameName}</p>
                 <p class="text-xs opacity-70">#{s.game_id} · {s.is_active ? "Active" : "Inactive"}</p>
               </div>
-              <div class="flex gap-2">
+              <div class="session-actions flex gap-2">
                 <a class="soft-button" href={`#/${"game"}/${s.game_id}`}>Open</a>
                 <button class="soft-button" on:click={() => leaveFromHome(s.game_id)} disabled={loading}>Leave</button>
               </div>
