@@ -1,4 +1,5 @@
 const SECRET_KEY = "bingo.identity_secret";
+const DISPLAY_NAME_KEY = "bingo.display_name";
 
 export function getIdentitySecret() {
   return localStorage.getItem(SECRET_KEY) ?? "";
@@ -29,4 +30,14 @@ export function buildTransferUrl(): string {
   const url = new URL(window.location.href);
   url.searchParams.set("identity_secret", secret);
   return url.toString();
+}
+
+export function getDisplayName(): string {
+  return localStorage.getItem(DISPLAY_NAME_KEY) ?? "";
+}
+
+export function setDisplayName(name: string): void {
+  const trimmed = name.trim();
+  if (!trimmed) return;
+  localStorage.setItem(DISPLAY_NAME_KEY, trimmed);
 }

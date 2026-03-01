@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import { scale, slide } from "svelte/transition";
   import Leaderboard from "../components/Leaderboard.svelte";
-  import { buildTransferUrl } from "../lib/session";
+  import { buildTransferUrl, getDisplayName, setDisplayName } from "../lib/session";
   import { cellPool, currentIdentity, gameAdmins, games, playerCells, players } from "../lib/store";
   import { spacetime } from "../lib/spacetime";
   import type { LeaderboardEntry, PlayerCellRow } from "../lib/types";
@@ -50,6 +50,7 @@
 
   onMount(async () => {
     try {
+      joinName = getDisplayName();
       await spacetime.subscribeGame(gameId);
     } catch (err: unknown) {
       error = errorMessage(err);
@@ -78,6 +79,7 @@
         throw new Error("Please enter a name to join this game.");
       }
       await spacetime.joinGame(gameId, trimmed);
+      setDisplayName(trimmed);
       await spacetime.subscribeGame(gameId);
       joinName = "";
     } catch (err: unknown) {

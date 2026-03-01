@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { fly, scale } from "svelte/transition";
+  import { getDisplayName, setDisplayName } from "../lib/session";
   import { connectionError, connectionState, currentIdentity, games, players } from "../lib/store";
   import { spacetime } from "../lib/spacetime";
 
@@ -60,6 +61,7 @@
       const finalGameName = gameName.trim() || `${trimmedName}'s game`;
       await spacetime.createGame(gameId, finalGameName, size, cells);
       await spacetime.joinGame(gameId, trimmedName);
+      setDisplayName(trimmedName);
       await spacetime.subscribeGame(gameId);
       window.location.hash = `/admin/${gameId}`;
     } catch (err: unknown) {
@@ -85,6 +87,7 @@
       }
 
       await spacetime.joinGame(id, trimmedName);
+      setDisplayName(trimmedName);
       await spacetime.subscribeGame(id);
       window.location.hash = `/game/${id}`;
     } catch (err: unknown) {
@@ -97,6 +100,7 @@
 
   onMount(async () => {
     try {
+      name = getDisplayName();
       await spacetime.connect();
       await spacetime.subscribeHome();
     } catch (err: unknown) {

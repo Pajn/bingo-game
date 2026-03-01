@@ -6,6 +6,7 @@
 import { type Infer as __Infer } from "spacetimedb";
 
 // Import all reducer arg schemas
+import AddCellReducer from "../add_cell_reducer";
 import CreateGameReducer from "../create_game_reducer";
 import DeleteCellReducer from "../delete_cell_reducer";
 import EditCellReducer from "../edit_cell_reducer";
@@ -15,6 +16,7 @@ import SetPlayerAdminReducer from "../set_player_admin_reducer";
 import ToggleCheckReducer from "../toggle_check_reducer";
 import UpdateGameNameReducer from "../update_game_name_reducer";
 
+export type AddCellParams = __Infer<typeof AddCellReducer>;
 export type CreateGameParams = __Infer<typeof CreateGameReducer>;
 export type DeleteCellParams = __Infer<typeof DeleteCellReducer>;
 export type EditCellParams = __Infer<typeof EditCellReducer>;

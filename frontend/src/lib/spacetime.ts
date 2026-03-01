@@ -365,6 +365,13 @@ class SpacetimeService {
     });
   }
 
+  async addCell(gameId: number, content: string) {
+    return this.#callReducer(["addCell", "add_cell"], {
+      gameId: BigInt(gameId),
+      content,
+    });
+  }
+
   async deleteCell(gameId: number, cellId: number) {
     return this.#callReducer(["deleteCell", "delete_cell"], {
       gameId: BigInt(gameId),

@@ -360,6 +360,28 @@ pub fn edit_cell(
 }
 
 #[spacetimedb::reducer]
+pub fn add_cell(ctx: &ReducerContext, game_id: u64, content: String) -> Result<(), String> {
+    require_admin(ctx, game_id)?;
+
+    if ctx.db.game().game_id().find(&game_id).is_none() {
+        return Err("game not found".to_string());
+    }
+
+    let trimmed = content.trim();
+    if trimmed.is_empty() {
+        return Err("cell content cannot be empty".to_string());
+    }
+
+    let cell_id = next_cell_id(ctx);
+    ctx.db.cell_pool().insert(CellPool {
+        cell_id,
+        game_id,
+        content: trimmed.to_string(),
+    });
+    Ok(())
+}
+
+#[spacetimedb::reducer]
 pub fn delete_cell(ctx: &ReducerContext, game_id: u64, cell_id: u64) -> Result<(), String> {
     require_admin(ctx, game_id)?;
 
