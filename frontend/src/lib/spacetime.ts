@@ -176,7 +176,6 @@ class SpacetimeService {
       .onConnect((connection: DbConnection, identity: unknown, token: string | null) => {
         settled = true;
         this.connection = connection;
-        this.#installTableListeners(connection);
         currentIdentity.set(toIdentityString(identity));
         if (token) setIdentitySecret(String(token));
         connectionState.set("connected");
@@ -287,6 +286,7 @@ class SpacetimeService {
     }
 
     const conn = await this.connect();
+    this.#installTableListeners(conn);
     this.subscription = conn
       .subscriptionBuilder()
       .onApplied(() => this.refreshLocalViews())
@@ -310,6 +310,7 @@ class SpacetimeService {
     }
 
     const conn = await this.connect();
+    this.#installTableListeners(conn);
     this.subscription = conn
       .subscriptionBuilder()
       .onApplied(() => this.refreshLocalViews())
