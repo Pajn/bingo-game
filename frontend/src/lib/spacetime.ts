@@ -15,6 +15,24 @@ import type { DbConnection, SubscriptionHandle } from "./module_bindings";
 const DEFAULT_URI = import.meta.env.VITE_SPACETIME_URI ?? "ws://127.0.0.1:3000";
 const DEFAULT_MODULE = import.meta.env.VITE_SPACETIME_MODULE ?? "bingo_module";
 
+function normalizeDbUri(raw: string): string {
+  const input = (raw || "").trim();
+  if (!input) throw new Error("VITE_SPACETIME_URI is empty.");
+
+  if (/^(ws|wss|http|https):\/\//i.test(input)) {
+    // Validate early with URL constructor for better error messages.
+    // eslint-disable-next-line no-new
+    new URL(input);
+    return input;
+  }
+
+  const withScheme =
+    /^localhost[:/]|^127\.0\.0\.1[:/]/.test(input) ? `http://${input}` : `https://${input}`;
+  // eslint-disable-next-line no-new
+  new URL(withScheme);
+  return withScheme;
+}
+
 function toIdentityString(value: unknown): string {
   if (!value) return "";
   if (typeof value === "string") return value;
@@ -153,7 +171,7 @@ class SpacetimeService {
     });
 
     const builder = DbConnectionCtor.builder()
-      .withUri(DEFAULT_URI)
+      .withUri(normalizeDbUri(DEFAULT_URI))
       .withDatabaseName(DEFAULT_MODULE)
       .onConnect((connection: DbConnection, identity: unknown, token: string | null) => {
         settled = true;
