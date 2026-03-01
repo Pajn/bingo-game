@@ -37,8 +37,8 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         env:
-          VITE_SPACETIME_URI: ${{ vars.VITE_SPACETIME_URI }}
-          VITE_SPACETIME_MODULE: ${{ vars.VITE_SPACETIME_MODULE }}
+          VITE_SPACETIME_URI: ${{ secrets.VITE_SPACETIME_URI || vars.VITE_SPACETIME_URI }}
+          VITE_SPACETIME_MODULE: ${{ secrets.VITE_SPACETIME_MODULE || vars.VITE_SPACETIME_MODULE }}
         run: bun run build
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3

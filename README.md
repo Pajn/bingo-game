@@ -124,7 +124,7 @@ spacetime publish -s maincloud -p backend bingo-module-prod
 
 ### B) Configure frontend for production backend
 
-In GitHub repo settings, add Actions variables/secrets as needed (or commit a production `.env` strategy during CI) so build uses:
+In GitHub repo settings, add Actions **secrets** (or variables) so build uses:
 
 ```bash
 VITE_SPACETIME_URI=https://maincloud.spacetimedb.com
